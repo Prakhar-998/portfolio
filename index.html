@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakhar Jaiswal · Growth & AI engineering</title>
+<meta name="description" content="Production pipelines for search growth: SERP data, LLM automation, MCP tools and content analytics. Python, GitHub Actions, Google APIs, Gemini.">
+<meta property="og:title" content="Prakhar Jaiswal · Growth & AI engineering">
+<meta property="og:description" content="Production pipelines for search growth: SERP data, LLM automation, MCP tools and content analytics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<style>
+  :root {
+    --bg: #fafaf9; --surface: #ffffff; --text: #1c1917; --muted: #57534e; --faint: #a8a29e;
+    --line: #e7e5e4; --accent: #1d4ed8; --accent-soft: #eff6ff; --ok: #15803d;
+    --radius: 12px; --max: 1080px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09; --surface: #1c1917; --text: #f5f5f4; --muted: #a8a29e; --faint: #78716c;
+      --line: #292524; --accent: #60a5fa; --accent-soft: #172554; --ok: #4ade80;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 40px; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 20px; max-width: 18ch; }
+  .pitch { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+  .pitch strong { color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0c0a09; } }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
+  .stack li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
+
+  h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 6px; }
+  .section-note { color: var(--muted); margin: 0 0 24px; }
+  section { padding: 32px 0 24px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column;
+  }
+  .card h3 { font-size: 19px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .card .kind { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .card dl { margin: 0; flex: 1; }
+  .card dt { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); margin-top: 14px; }
+  .card dt:first-child { margin-top: 0; }
+  .card dd { margin: 4px 0 0; font-size: 15px; }
+  .card dd.result { color: var(--text); }
+  .card dd.result::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .tags li { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  .actions { display: flex; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .actions .btn { padding: 7px 13px; font-size: 14px; }
+  .actions .none { font-size: 14px; color: var(--faint); align-self: center; }
+
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .how li { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; color: var(--muted); font-size: 15px; }
+  .how b { display: block; color: var(--text); margin-bottom: 2px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Prakhar Jaiswal · Growth &amp; AI engineering</p>
+    <h1>I build the pipelines behind search growth.</h1>
+    <p class="pitch">
+      SEO analyst on an edtech content team who ships <strong>production systems</strong>, not one-off scripts:
+      SERP data pipelines, LLM automation with guardrails, MCP tools and content analytics that run unattended
+      on schedules and that editors use every day.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/Prakhar-998">GitHub</a>
+      <a class="btn" href="#projects">Projects</a>
+    </div>
+    <ul class="stack" aria-label="Stack">
+      <li>Python</li><li>pandas</li><li>LLMs: Gemini, OpenRouter</li><li>MCP</li><li>Google Search Console API</li>
+      <li>Google Sheets API</li><li>SERP APIs</li><li>WordPress REST</li><li>GitHub Actions</li><li>Streamlit</li><li>Vercel</li><li>pytest</li>
+    </ul>
+  </header>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <p class="section-note">Each one runs (or ran) in production. The public repos are sanitised copies: fictional brand, generated data, same code.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>AI Overview Citation Tracker</h3>
+        <p class="kind">Data pipeline · SERP APIs · LLMs</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Search Console can't tell you whether Google's AI Overviews cite your pages for the searches that make you money.</dd>
+          <dt>What I built</dt>
+          <dd>A scheduled pipeline that picks searches from real GSC queries and LLM drafts, checks live SERPs through a provider chain with retries and fallback, and matches citations from exact URL down to fuzzy title, recording how each match was made.</dd>
+          <dt>Result</dt>
+          <dd class="result">Runs twice a week unattended on ~200 searches inside a fixed SERP budget, and finds pages Google cites through title-only redirect links, which a URL check misses. 570+ tests.</dd>
+        </dl>
+        <ul class="tags"><li>Python</li><li>Bright Data</li><li>DataForSEO</li><li>rapidfuzz</li><li>gspread</li><li>GitHub Actions</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="/demo/ai-overview-citation-tracker/">Live dashboard</a>
+          <a class="btn" href="https://github.com/Prakhar-998/ai-overview-citation-tracker">Code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>GSC MCP Server</h3>
+        <p class="kind">AI tooling · MCP · function calling</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>The Search Console UI answers one question at a time, and an LLM can't see your data. Pasting exports into a chat loses the date ranges and filters.</dd>
+          <dt>What I built</dt>
+          <dd>An MCP server that exposes validated Search Console tools (query, compare periods) with compact outputs for any MCP client, plus a Streamlit chat app on the same tools using Gemini function calling.</dd>
+          <dt>Result</dt>
+          <dd class="result">A content team gets self-serve answers ("which pages lost clicks this week in India?") from Claude Desktop or a web app, with no exports.</dd>
+        </dl>
+        <ul class="tags"><li>MCP</li><li>Python</li><li>Gemini</li><li>Search Console API</li><li>Streamlit</li></ul>
+        <div class="actions">
+          <a class="btn primary" id="gsc-demo" href="https://github.com/Prakhar-998/gsc-mcp-server#readme">Live demo</a>
+          <a class="btn" href="https://github.com/Prakhar-998/gsc-mcp-server">Code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Content Decay Engine</h3>
+        <p class="kind">Analytics pipeline · pandas · Slack</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Teams notice decaying posts late, and naive "clicks down 25%" rules flag half the blog every week.</dd>
+          <dt>What I built</dt>
+          <dd>A daily pipeline over page-level GSC data with 7/14/30/60-day windows. A trend counts only when % change and slope agree, and CTR is compared with the CTR expected for the page's position. Flags are ranked by clicks at stake and written to a Google Sheet and a weekly Slack report.</dd>
+          <dt>Result</dt>
+          <dd class="result">Runs every morning unattended. The monthly refresh shortlist is generated automatically, and every refresh gets a before/after measurement.</dd>
+        </dl>
+        <ul class="tags"><li>pandas</li><li>NumPy</li><li>Search Console API</li><li>Sheets</li><li>Slack Block Kit</li></ul>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Prakhar-998/content-decay-engine">Code</a>
+          <span class="none">Runs offline on generated data</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>LLM Internal Linker</h3>
+        <p class="kind">LLM automation · guardrails · WordPress</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Asking an LLM to "add internal links" to HTML invents URLs, rewrites sentences and stuffs links into headings, and a careless save overwrites the editor's work.</dd>
+          <dt>What I built</dt>
+          <dd>Code decides which pages to link, Gemini only picks the sentence and the anchor words, and a validator with about 25 rules rejects anything that changes meaning. Concurrency checks keep it from overwriting edits.</dd>
+          <dt>Result</dt>
+          <dd class="result">Runs every 30 minutes on working days with no server. Every proposed link, kept or rejected, is logged for editors with the reason, and every change can be rolled back.</dd>
+        </dl>
+        <ul class="tags"><li>Python</li><li>Gemini</li><li>WordPress REST</li><li>Sheets</li><li>GitHub Actions</li></ul>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Prakhar-998/llm-internal-linker">Code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>docx → CMS LLM Pipeline</h3>
+        <p class="kind">LLM structured output · browser automation</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Freelancers deliver Q&amp;A guides as Word docs, and the CMS has no import API: hundreds of entries copied in by hand, one form at a time.</dd>
+          <dt>What I built</dt>
+          <dd>A pipeline from docx to HTML, then chunks, then Gemini structured output checked against a JSON schema. Titles, slugs and safe HTML are enforced in code. A userscript bulk-imports the result into the admin UI with a dry run and resume.</dd>
+          <dt>Result</dt>
+          <dd class="result">Manual entry became a convert-then-import run, with tables, lists and code preserved end to end.</dd>
+        </dl>
+        <ul class="tags"><li>Python</li><li>mammoth</li><li>Gemini</li><li>JSON Schema</li><li>JavaScript</li></ul>
+        <div class="actions">
+          <a class="btn" href="https://github.com/Prakhar-998/docx-to-cms-llm-pipeline">Code</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How I build</h2>
+    <p class="section-note">The same principles run through every project above.</p>
+    <ul class="how">
+      <li><b>LLMs for judgement, code for anything that must be exact</b>Models pick sentences and group content. Code builds URLs, slugs and HTML and validates every output.</li>
+      <li><b>Real data over guesses</b>Live SERPs and Search Console, not an LLM's opinion of what Google would do.</li>
+      <li><b>Built to run unattended</b>Retries, fallbacks, cost caps, incremental writes and logs that someone can audit.</li>
+      <li><b>Tested</b>pytest suites with recorded fixtures and fake LLMs, and CI on every repo.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Prakhar Jaiswal · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
+  </footer>
+</div>
+</body>
+</html>
