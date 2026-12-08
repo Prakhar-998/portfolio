@@ -76,6 +76,7 @@
   .how b { display: block; color: var(--text); margin-bottom: 2px; }
 
   footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; }
+  .card.wide { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -102,9 +103,27 @@
 
   <section id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Projects</h2>
-    <p class="section-note">Each one runs (or ran) in production. The public repos are sanitised copies: fictional brand, generated data, same code.</p>
+    <p class="section-note">The first is an independent project on testing AI agents. The others run (or ran) in production, and their public repos are sanitised copies: fictional brand, generated data, same code.</p>
 
     <div class="grid">
+
+      <article class="card wide">
+        <h3>Workflow Agent Env</h3>
+        <p class="kind">AI evaluation · RL environment · LLM agents</p>
+        <dl>
+          <dt>Problem</dt>
+          <dd>AI agents can say a job is done when it isn't. Before you trust one with real tools, you need to measure what it actually changed, and whether it broke anything on the way.</dd>
+          <dt>What I built</dt>
+          <dd>A simulated workplace (search data, spreadsheet, CMS, Slack) with 15 content-team tasks in three levels of difficulty. Tools fail the way real ones do, code grades the final state, and every run can be replayed and graded again.</dd>
+          <dt>Result</dt>
+          <dd class="result">First full run: Gemini 3.5 Flash-Lite solved 29 of 45 episodes (64%, 95% range 50–77%). It solved every easy one but only 3 of the 15 hard ones. A second, open model is in progress.</dd>
+        </dl>
+        <ul class="tags"><li>Python</li><li>Gemini</li><li>Groq</li><li>Evals</li><li>pytest</li><li>mypy</li><li>GitHub Actions</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="/demo/workflow-agent-env/">Results</a>
+          <a class="btn" href="https://github.com/Prakhar-998/workflow-agent-env">Code</a>
+        </div>
+      </article>
 
       <article class="card">
         <h3>AI Overview Citation Tracker</h3>
