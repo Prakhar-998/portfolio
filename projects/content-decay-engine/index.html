@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Content Decay Engine · Prakhar Jaiswal</title>
+<meta name="description" content="Teams notice decaying posts late, and naive “clicks down 25%” rules flag half the blog every week.">
+<meta property="og:title" content="Content Decay Engine · Prakhar Jaiswal">
+<meta property="og:description" content="Teams notice decaying posts late, and naive “clicks down 25%” rules flag half the blog every week.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap project">
+  <a class="crumb" href="/#projects">← All projects</a>
+  <header class="reveal">
+    <h1>Content Decay Engine</h1>
+    <p class="kind">Analytics pipeline · pandas · Slack</p>
+    <div class="links"><a class="btn primary" href="https://github.com/Prakhar-998/content-decay-engine">Code</a></div>
+    <p class="section-note" style="margin-top:10px">Runs offline on generated data</p>
+  </header>
+  <div class="hero-img reveal"><img src="/assets/img/content-decay-engine.svg" alt="Architecture: Search Console data, trends over 7/14/30/60 days, decay and CTR checks, ranking by clicks at stake, Google Sheet and Slack report" width="1200" height="750"></div>
+  <ul class="facts"><li><b>Daily</b><span>ranks decaying posts by clicks at stake</span></li><li><b>12</b><span>automated tests</span></li><li><b style="color:var(--ok)">Live</b><span>running in production</span></li></ul>
+  
+  <div class="story">
+    <div><h2>Problem</h2><p>Teams notice decaying posts late, and naive “clicks down 25%” rules flag half the blog every week.</p></div>
+    <div><h2>What I built</h2><p>A daily pipeline over page-level GSC data with 7/14/30/60-day windows. A trend counts only when % change and slope agree, and CTR is compared with the CTR expected for the page&#x27;s position. Flags are ranked by clicks at stake and written to a Google Sheet and a weekly Slack report.</p></div>
+    <div class="result"><h2>Result</h2><p>Runs every morning unattended. The monthly refresh shortlist is generated automatically, and every refresh gets a before/after measurement.</p></div>
+  </div>
+  <ul class="tags"><li>pandas</li><li>NumPy</li><li>Search Console API</li><li>Sheets</li><li>Slack Block Kit</li></ul>
+
+  <footer>
+    <p>Prakhar Jaiswal · <a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a> · <a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a> · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
+  </footer>
+</div>
+</body>
+</html>

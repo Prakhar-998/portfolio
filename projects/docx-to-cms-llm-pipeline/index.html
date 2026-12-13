@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>docx → CMS LLM Pipeline · Prakhar Jaiswal</title>
+<meta name="description" content="Freelancers deliver Q&amp;A guides as Word docs, and the CMS has no import API: hundreds of entries copied in by hand, one form at a time.">
+<meta property="og:title" content="docx → CMS LLM Pipeline · Prakhar Jaiswal">
+<meta property="og:description" content="Freelancers deliver Q&amp;A guides as Word docs, and the CMS has no import API: hundreds of entries copied in by hand, one form at a time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap project">
+  <a class="crumb" href="/#projects">← All projects</a>
+  <header class="reveal">
+    <h1>docx → CMS LLM Pipeline</h1>
+    <p class="kind">LLM structured output · browser automation</p>
+    <div class="links"><a class="btn primary" href="https://github.com/Prakhar-998/docx-to-cms-llm-pipeline">Code</a></div>
+    
+  </header>
+  <div class="hero-img reveal"><img src="/assets/img/docx-to-cms-llm-pipeline.svg" alt="Architecture: Word doc, HTML chunks, Gemini structured output, schema and slug checks, bulk import with dry run" width="1200" height="750"></div>
+  <ul class="facts"><li class="phrase"><b>Days of copy-paste → one import run</b></li><li><b>25</b><span>automated tests</span></li></ul>
+  
+  <div class="story">
+    <div><h2>Problem</h2><p>Freelancers deliver Q&amp;A guides as Word docs, and the CMS has no import API: hundreds of entries copied in by hand, one form at a time.</p></div>
+    <div><h2>What I built</h2><p>A pipeline from docx to HTML, then chunks, then Gemini structured output checked against a JSON schema. Titles, slugs and safe HTML are enforced in code. A userscript bulk-imports the result into the admin UI with a dry run and resume.</p></div>
+    <div class="result"><h2>Result</h2><p>Manual entry became a convert-then-import run, with tables, lists and code preserved end to end.</p></div>
+  </div>
+  <ul class="tags"><li>Python</li><li>mammoth</li><li>Gemini</li><li>JSON Schema</li></ul>
+
+  <footer>
+    <p>Prakhar Jaiswal · <a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a> · <a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a> · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
+  </footer>
+</div>
+</body>
+</html>
