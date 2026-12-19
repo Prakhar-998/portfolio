@@ -3,36 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>LLM Internal Linker · Prakhar Jaiswal</title>
 <meta name="description" content="Asking an LLM to “add internal links” to HTML invents URLs, rewrites sentences and stuffs links into headings, and a careless save overwrites the editor&#x27;s work.">
 <meta property="og:title" content="LLM Internal Linker · Prakhar Jaiswal">
 <meta property="og:description" content="Asking an LLM to “add internal links” to HTML invents URLs, rewrites sentences and stuffs links into headings, and a careless save overwrites the editor&#x27;s work.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238b5cf6'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8235a'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="wrap project">
-  <a class="crumb" href="/#projects">← All projects</a>
-  <header class="reveal">
+<main class="wrap project">
+  <a class="crumb" href="/#projects">All projects</a>
+  <header>
     <h1>LLM Internal Linker</h1>
-    <p class="kind">LLM automation · guardrails · WordPress</p>
-    <div class="links"><a class="btn primary" href="https://github.com/Prakhar-998/llm-internal-linker">Code</a></div>
-    
+    <p class="kind quiet">In production. LLM automation, guardrails, WordPress.</p>
+    <p class="links"><a href="https://github.com/Prakhar-998/llm-internal-linker">Code</a></p>
   </header>
-  <div class="hero-img reveal"><img src="/assets/img/llm-internal-linker.svg" alt="Architecture: WordPress draft, code scores target pages, Gemini picks sentence and anchor, a 25-rule validator, saved draft with review log" width="1200" height="750"></div>
-  <ul class="facts"><li><b>~25 rules</b><span>check every link the LLM proposes</span></li><li><b>110</b><span>automated tests</span></li><li><b style="color:var(--accent)">Live</b><span>running in production</span></li></ul>
-  
+  <figure class="shot slip"><img src="/assets/img/llm-internal-linker.svg" alt="Architecture: WordPress draft, code scores target pages, Gemini picks sentence and anchor, a 25-rule validator, saved draft with review log" width="1200" height="750"></figure>
+  <ul class="facts"><li><b>~25 rules</b><span>check every link the LLM proposes</span></li><li><b>110</b><span>automated tests</span></li></ul>
   <div class="story">
     <div><h2>Problem</h2><p>Asking an LLM to “add internal links” to HTML invents URLs, rewrites sentences and stuffs links into headings, and a careless save overwrites the editor&#x27;s work.</p></div>
     <div><h2>What I built</h2><p>Code decides which pages to link, Gemini only picks the sentence and the anchor words, and a validator with about 25 rules rejects anything that changes meaning. Concurrency checks keep it from overwriting edits.</p></div>
-    <div class="result"><h2>Result</h2><p>Runs every 30 minutes on working days with no server. Every proposed link, kept or rejected, is logged for editors with the reason, and every change can be rolled back.</p></div>
+    <div><h2>Result</h2><p>Runs every 30 minutes on working days with no server. Every proposed link, kept or rejected, is logged for editors with the reason, and every change can be rolled back.</p></div>
   </div>
-  <ul class="tags"><li>Python</li><li>Gemini</li><li>WordPress REST</li><li>Sheets</li><li>GitHub Actions</li></ul>
-
-  <footer>
-    <p>Prakhar Jaiswal · <a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a> · <a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a> · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
-  </footer>
-</div>
+  <p class="stackline quiet">Built with Python, Gemini, WordPress REST, Sheets and GitHub Actions.</p>
+</main>
+<section class="close" aria-label="Contact">
+  <p class="links"><a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a><a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a><a href="https://github.com/Prakhar-998">GitHub</a><a href="/resume.pdf">Resume</a></p>
+</section>
 </body>
 </html>

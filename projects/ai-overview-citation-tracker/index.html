@@ -3,36 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>AI Overview Citation Tracker · Prakhar Jaiswal</title>
 <meta name="description" content="Search Console can&#x27;t tell you whether Google&#x27;s AI Overviews cite your pages for the searches that make you money.">
 <meta property="og:title" content="AI Overview Citation Tracker · Prakhar Jaiswal">
 <meta property="og:description" content="Search Console can&#x27;t tell you whether Google&#x27;s AI Overviews cite your pages for the searches that make you money.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238b5cf6'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8235a'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="wrap project">
-  <a class="crumb" href="/#projects">← All projects</a>
-  <header class="reveal">
+<main class="wrap project">
+  <a class="crumb" href="/#projects">All projects</a>
+  <header>
     <h1>AI Overview Citation Tracker</h1>
-    <p class="kind">Data pipeline · SERP APIs · LLMs</p>
-    <div class="links"><a class="btn primary" href="/demo/ai-overview-citation-tracker/">Live dashboard</a><a class="btn" href="https://github.com/Prakhar-998/ai-overview-citation-tracker">Code</a></div>
-    
+    <p class="kind quiet">In production. Data pipeline, SERP APIs, LLMs.</p>
+    <p class="links"><a href="/demo/ai-overview-citation-tracker/">Live dashboard</a><a href="https://github.com/Prakhar-998/ai-overview-citation-tracker">Code</a></p>
   </header>
-  <div class="hero-img reveal"><img src="/assets/img/tracker.webp" alt="Citation tracker dashboard with sample data: prompts tracked, AI Overview presence, citation rate" width="1200" height="750"></div>
-  <ul class="facts"><li><b>~200</b><span>searches checked twice a week, unattended</span></li><li><b>573</b><span>automated tests</span></li><li><b style="color:var(--accent)">Live</b><span>running in production</span></li></ul>
-  
+  <figure class="shot slip"><img src="/assets/img/tracker.png" alt="Citation tracker dashboard with sample data: prompts tracked, AI Overview presence, citation rate" width="1200" height="750"></figure>
+  <ul class="facts"><li><b>~200</b><span>searches checked twice a week, unattended</span></li><li><b>573</b><span>automated tests</span></li></ul>
   <div class="story">
     <div><h2>Problem</h2><p>Search Console can&#x27;t tell you whether Google&#x27;s AI Overviews cite your pages for the searches that make you money.</p></div>
     <div><h2>What I built</h2><p>A scheduled pipeline that picks searches from real GSC queries and LLM drafts, checks live SERPs through a provider chain with retries and fallback, and matches citations from exact URL down to fuzzy title, recording how each match was made.</p></div>
-    <div class="result"><h2>Result</h2><p>Runs twice a week unattended on ~200 searches inside a fixed SERP budget, and finds pages Google cites through title-only redirect links, which a URL check misses. 570+ tests.</p></div>
+    <div><h2>Result</h2><p>Runs twice a week unattended on ~200 searches inside a fixed SERP budget, and finds pages Google cites through title-only redirect links, which a URL check misses. 570+ tests.</p></div>
   </div>
-  <ul class="tags"><li>Python</li><li>Bright Data</li><li>DataForSEO</li><li>rapidfuzz</li><li>gspread</li><li>GitHub Actions</li></ul>
-
-  <footer>
-    <p>Prakhar Jaiswal · <a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a> · <a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a> · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
-  </footer>
-</div>
+  <p class="stackline quiet">Built with Python, Bright Data, DataForSEO, rapidfuzz, gspread and GitHub Actions.</p>
+</main>
+<section class="close" aria-label="Contact">
+  <p class="links"><a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a><a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a><a href="https://github.com/Prakhar-998">GitHub</a><a href="/resume.pdf">Resume</a></p>
+</section>
 </body>
 </html>

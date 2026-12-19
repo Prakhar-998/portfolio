@@ -3,36 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Workflow Agent Env · Prakhar Jaiswal</title>
 <meta name="description" content="AI agents can say a job is done when it isn&#x27;t. Before you trust one with real tools, you need to measure what it actually changed, and whether it broke anything on the way.">
 <meta property="og:title" content="Workflow Agent Env · Prakhar Jaiswal">
 <meta property="og:description" content="AI agents can say a job is done when it isn&#x27;t. Before you trust one with real tools, you need to measure what it actually changed, and whether it broke anything on the way.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238b5cf6'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8235a'/><text x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' fill='white' text-anchor='middle'>PJ</text></svg>">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="wrap project">
-  <a class="crumb" href="/#projects">← All projects</a>
-  <header class="reveal">
-    <h1>Workflow Agent Env <span class="badge">Personal project</span></h1>
-    <p class="kind">AI evaluation · RL environment · LLM agents</p>
-    <div class="links"><a class="btn primary" href="/demo/workflow-agent-env/">Results</a><a class="btn" href="https://github.com/Prakhar-998/workflow-agent-env">Code</a></div>
-    
+<main class="wrap project">
+  <a class="crumb" href="/#projects">All projects</a>
+  <header>
+    <h1>Workflow Agent Env</h1>
+    <p class="kind quiet">Personal project. AI evaluation, RL environment, LLM agents.</p>
+    <p class="links"><a href="/demo/workflow-agent-env/">Results</a><a href="https://github.com/Prakhar-998/workflow-agent-env">Code</a></p>
   </header>
-  <div class="hero-img reveal"><img src="/assets/img/results.webp" alt="Results page: leaderboard of agents with success rates and 95% intervals" width="1200" height="750"></div>
+  <figure class="shot slip"><img src="/assets/img/results.png" alt="Results page: leaderboard of agents with success rates and 95% intervals" width="1200" height="750"></figure>
   <ul class="facts"><li><b>64%</b><span>of 45 episodes solved by Gemini 3.5 Flash-Lite (95% range 50–77%)</span></li><li><b>892</b><span>automated tests</span></li></ul>
-  <figure class="chart reveal" aria-label="Episodes solved by difficulty: easy 15 of 15, medium 11 of 15, hard 3 of 15"><figcaption><b>Solved by difficulty</b> · Gemini 3.5 Flash-Lite, 15 episodes each</figcaption><ul class="bars"><li><span class="lbl">Easy</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="num">15/15</span></li><li><span class="lbl">Medium</span><span class="track"><span class="fill" style="width:73.3%"></span></span><span class="num">11/15</span></li><li><span class="lbl">Hard</span><span class="track"><span class="fill" style="width:20.0%"></span></span><span class="num">3/15</span></li></ul><p class="foot">Graded by code on the final state, not on what the agent says it did.</p></figure>
+  <figure class="bars-fig" aria-label="Episodes solved by difficulty: easy 15 of 15, medium 11 of 15, hard 3 of 15"><figcaption><b>Solved by difficulty</b>, Gemini 3.5 Flash-Lite, 15 episodes each</figcaption><ul class="bars"><li><span class="lbl">Easy</span><span class="track"><span class="fill" style="--w:100.0%"></span></span><span class="num">15/15</span></li><li><span class="lbl">Medium</span><span class="track"><span class="fill" style="--w:73.3%"></span></span><span class="num">11/15</span></li><li><span class="lbl">Hard</span><span class="track"><span class="fill" style="--w:20.0%"></span></span><span class="num">3/15</span></li></ul><p class="quiet">Graded by code on the final state, not on what the agent says it did.</p></figure>
   <div class="story">
     <div><h2>Problem</h2><p>AI agents can say a job is done when it isn&#x27;t. Before you trust one with real tools, you need to measure what it actually changed, and whether it broke anything on the way.</p></div>
     <div><h2>What I built</h2><p>A simulated workplace (search data, spreadsheet, CMS, Slack) with 15 content-team tasks in three levels of difficulty. Tools fail the way real ones do, code grades the final state, and every run can be replayed and graded again.</p></div>
-    <div class="result"><h2>Result</h2><p>First full run: Gemini 3.5 Flash-Lite solved 29 of 45 episodes (64%, 95% range 50–77%). It solved every easy one but only 3 of the 15 hard ones. A second, open model is in progress.</p></div>
+    <div><h2>Result</h2><p>First full run: Gemini 3.5 Flash-Lite solved 29 of 45 episodes (64%, 95% range 50–77%). It solved every easy one but only 3 of the 15 hard ones. A second, open model is in progress.</p></div>
   </div>
-  <ul class="tags"><li>Python</li><li>Gemini</li><li>Groq</li><li>Evals</li><li>pytest</li><li>mypy</li><li>GitHub Actions</li></ul>
-
-  <footer>
-    <p>Prakhar Jaiswal · <a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a> · <a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a> · <a href="https://github.com/Prakhar-998">github.com/Prakhar-998</a></p>
-  </footer>
-</div>
+  <p class="stackline quiet">Built with Python, Gemini, Groq, Evals, pytest, mypy and GitHub Actions.</p>
+</main>
+<section class="close" aria-label="Contact">
+  <p class="links"><a href="mailto:prakharjaiswal998@gmail.com">prakharjaiswal998@gmail.com</a><a href="https://www.linkedin.com/in/prakhar-jaiswal-005270187">LinkedIn</a><a href="https://github.com/Prakhar-998">GitHub</a><a href="/resume.pdf">Resume</a></p>
+</section>
 </body>
 </html>
